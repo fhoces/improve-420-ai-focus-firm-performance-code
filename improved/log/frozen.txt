@@ -1,0 +1,129 @@
+FROZEN NOTE, study 420 (Mishra, Ewing and Cooper, "Artificial intelligence focus and firm performance",
+Journal of the Academy of Marketing Science 50, 1176-1197, 2022; DOI 10.1007/s11747-022-00876-5). Written before any code.
+
+WHAT THIS BUILD IS
+Route 3 of the round note of 28 December 2026: key data private (Compustat, licensed) or not reached here (EDGAR
+10-K texts are public, but the SEC asks scripts for contact details the census project does not give, so EDGAR is
+not contacted). Code of ours, written from the paper, from the 10-K submission files and a Compustat-style
+firm-year file to Table 8, column (6). Tested only on made-up files. Made-up data never give a number of the study.
+Target level: 4, mark "our code, never run on the authors' data".
+
+SEARCH FOR NEW MATERIALS (done before this note, see search/SEARCH.md): DataCite (tools/datacite_search.py) no
+candidate; gh search repos, two queries, nothing; Crossref record, no relation or update. No package of the authors.
+
+MAIN NUMBER (target, for whoever later has the data)
+Table 8, column (6), PDF page 11 (printed page 1186): coefficient on AI focus (AI focus x 1000, footnote 7, printed
+page 1184) in the NI/Sales equation of the ten-equation 3SLS system: 9.800, standard error 0.737, 15,553 observations,
+R-squared 0.179. Side numbers of the same column and system: NI/Emp column (7) 5.948 (0.233); Table 7 AI row
+ADV/Asset -0.019 (0.010), Ln(Emp) 0.015 (0.003), Sales/Asset -0.282 (0.223), Sales/Emp -1.569 (0.210),
+NI/30% of SGA 10.337 (1.501). These go in test/targets.tsv only; code/ never holds them.
+
+MATCH RULE (for real data), frozen in these words: within 4 percent in levels and the same direction; AND, when the
+number has one or two digits or the band would also pass a wrong variant or "no effect", it must round to the printed
+digits. Both conditions hold together. For 9.800: within 9.408 to 10.192 AND rounds to 9.800 at three decimals; its
+standard error reported beside it. N = 15,553 is the first gate. On made-up data there is no match to test.
+
+INPUTS EXPECTED (none available here)
+a. 10-K submission files from EDGAR (public), filed 2005 to 2019, full submission text (.txt with SEC header and
+   <DOCUMENT> blocks). Not fetched (EDGAR not contacted).
+b. A Compustat Fundamentals Annual extract (licensed), one row per gvkey and datadate, columns gvkey, datadate, fyear,
+   cik, sich, sic, at, sale, ib, emp, xad, xsga, xrd, intan, ppegt, che, dlc, dltt, prcc_f, csho, ceq, epspx.
+c. MISSING INPUT: the authors' firm-year list. The route from all 10-K filings to 19,000 firm-years (printed page
+   1180) and to the 15,553 observations of Tables 7 and 8 is not stated (a missing detail, by the project lead's
+   answer of 25 December 2026). The code takes it as a file (gvkey, fyear) and stops if it is missing; a switch
+   sample_route=all_complete runs on every complete firm-year, marked as ours, for diagnostics only.
+d. The paper's supplement (Internet Appendix, MOESM1_ESM.docx, public on the journal page; copy taken from the census
+   project's intake folder, sha256 1f1bd10f...f21f9, since the journal address now answers 404). The 122 AI terms
+   (Appendix III) are read from its table at run time; never typed into code/.
+e. Fama-French 12-industry SIC ranges, Siccodes12.zip, Kenneth French data library (public, fetched 2026-12-29).
+
+CHOICES THE PAPER LEAVES OPEN (switch = default; place in paper; reason). All in code/settings.json.
+1. forms = "10-K" only; amended (10-K/A) excluded (printed page 1179). 10-K405, 10-KSB, 10-KT left out: the paper
+   says "10-K filings". Alternative: add them.
+2. filing window = filed 2005-01-01 to 2019-12-31 (page 1179, "filed for the period 2005-2019").
+3. documents = every <DOCUMENT> of the submission except binary or machine documents (GRAPHIC, ZIP, EXCEL, PDF, XML,
+   JSON, EX-101.*); uuencoded blocks removed; HTML tags removed, entities unescaped (page 1180, "cleaned the data to
+   separate all the text", after Bodnaruk et al. 2015, not read). Alternative: main 10-K document only.
+4. word = a run of letters A-Z, with inner apostrophes or hyphens; total words = count of such tokens.
+5. term matching = case-insensitive, whole words, exact term as printed (no plural or stem), any whitespace between
+   the words of a multi-word term; trailing spaces of a printed term removed. One occurrence of a term counts once,
+   whatever its number of words.
+6. overlap = each term counted on its own and summed (so "machine learning" inside "supervised machine learning"
+   counts for both), because the paper and Appendices V to VII treat the frequency of each term separately.
+   Alternative: longest match first, no double counting.
+7. AI focus = 100 x AI count / total words (page 1180); times 1000 before estimation (footnote 7).
+8. link = CIK of the filer and the header's CONFORMED PERIOD OF REPORT matched to Compustat cik and datadate in the
+   same year and month. Two filings for one gvkey and fiscal year: keep the one filed last. Year = Compustat fyear.
+9. variables (Appendix II and page 1181): NI = ib (net profit before extraordinary items); Size = ln(at);
+   Growth = prcc_f x csho / ceq; Lev = (dlc + dltt) / at; Liquidity = che / at; Tangible = ppegt / at;
+   30% of SGA = 0.3 x (xsga - xrd); Intangible = (30% of SGA + change in intan from the previous fiscal year + xrd) / at
+   (Appendix II wording; page 1181 says "other intangibles", switch intangible_intan = change | level);
+   Risk = standard deviation (n-1) of epspx over fiscal years t-3 to t, all four present; ADV/Asset = xad / at;
+   Ln(Emp) = ln(emp) (emp in thousands, footnote 6); Sales/Asset = sale / at; Sales/Emp = sale / emp;
+   NI/Sales = ib / sale; NI/30% of SGA = ib / (30% of SGA); NI/Emp = ib / emp. A ratio with a zero or negative
+   denominator (and ln of a non-positive) is missing.
+10. missing xrd = 0 and missing xad = 0 (Peters and Taylor practice for xrd; Table 4 prints ADV/Asset P25 and median
+   0 with N close to the AI N). Switches xrd_missing_zero, xad_missing_zero.
+11. no winsorizing or trimming (none stated; Table 4 prints NI/Sales mean -0.724, SD 4.478). Switch winsor = none.
+12. HHI = sum of squared sales shares by 3-digit SIC and fiscal year, over every row of the firm-year file with
+   positive sales (not stated beyond "Herfindahl index"; Table 4 mean 0.182 and median 0.065 point to a narrow
+   industry, not the 12 Fama-French groups). SIC = sich, sic when sich is blank. Switch hhi_level = sic3|sic2|sic4|ff12.
+13. industry effects = 11 indicators of the Fama-French 12 industries (page 1181 and Table 2); SIC outside every range
+   = 12 Other. Year effects = indicators of every fiscal year in the sample but the first.
+14. instruments = lag (fiscal year t-1 of the same gvkey, exactly one year earlier) of the eight variables listed on
+   page 1181: AI focus, ADV/Asset, Ln(Emp), Sales/Asset, Sales/Emp, NI/Sales, NI/30% of SGA, NI/Emp; plus every
+   exogenous variable of the system (eight controls, industry and year indicators, constant), common to all
+   equations. The identification example says 7 lags (switch n_lags = 8|7, 7 drops lagged Ln(Emp), as the page-1184
+   list of endogenous variables leaves Ln(Emp) out).
+15. equations = as printed in Tables 7 and 8 cell by cell: (1) ADV/Asset on AI and controls without HHI; (2) Ln(Emp)
+   on AI and all eight controls; (3) Sales/Asset on Ln(Emp), ADV/Asset, AI, controls; (4) Sales/Emp on Sales/Asset,
+   AI, controls; (5) NI/30% of SGA on Sales/Emp, AI, controls; (6) NI/Sales on Sales/Emp, AI, controls; (7) NI/Emp
+   on Sales/Emp, AI, controls; (8) AI on NI/Emp and controls without Lev and Risk; (9) AI on NI/Sales, same;
+   (10) AI on NI/30% of SGA, same. Every equation has a constant and the industry and year indicators. (Table 8
+   column order for 8 to 10 is used; the text's order differs, which only renames the columns.)
+16. system = one system of ten equations (page 1180: "the following system of ten equations"). Alternative
+   (switch system = ten|three_of_eight): eqs 1-7 with one of 8, 9, 10 at a time.
+17. sample = firm-years of the list (c) with every variable of the ten equations and every instrument present
+   (one common sample, as all columns print 15,553).
+18. 3SLS as Stata reg3 by default: 2SLS residuals give Sigma = E'E/n (no degrees-of-freedom correction, switch
+   dfk = off); coefficients and covariance [X'(Sigma^-1 kron P_Z)X]^-1; normal z statistics. R-squared of each
+   equation = 1 - RSS/TSS at the 3SLS coefficients.
+19. not built: the Cragg-Donald F of Tables 7 and 8; Tables 1 to 6 and 9 to 17.
+
+TESTS THAT MUST FAIL (planted errors, run by test/run_tests.py on made-up files)
+a. keep amended 10-K/A filings: the check "no amended filing in the sample" fails.
+b. wrong merge key (fiscal year = filing year instead of the period of report): the check of linked AI against the
+   generator's AI by firm-year fails.
+c. wrong aggregation of terms (count distinct terms present instead of occurrences): the AI count check fails.
+d. lag by row order instead of by fiscal year (gaps in the panel): the lag check fails.
+e. HHI over the sample instead of the whole firm-year file: the HHI check fails.
+f. 3SLS weight wrong (identity instead of Sigma^-1, i.e. 2SLS): our 3SLS against an independent implementation
+   (linearmodels IV3SLS, in a venv) fails.
+g. a missing firm-year list without the diagnostic switch: the run stops with a clear message.
+h. recovery: a planted NI/Sales coefficient on AI in the made-up data, the 2SLS of equation (6) alone within four
+   standard errors; and a simulated linear system whose 3SLS recovers its known coefficients. These check the code,
+   not the study.
+
+WHAT WAS SEEN BEFORE WRITING: the paper's text (pages 1179-1186), Tables 4, 7 and 8, Internet Appendix II and III,
+the triage page. No data, no code of the authors, no result of ours (there are none).
+Tue Dec 29 07:30:29 PST 2026
+
+ADDED LINES (Tue Dec 29 07:53:57 PST 2026), after the first test runs on made-up files (no study number exists to be seen):
+- Test (f) had no tolerance. On the made-up ten-equation system the residual correlation matrix has a condition number
+  near 1e7 (equations 8 to 10 reverse equations 5 to 7), and our first 3SLS, computed in raw units, differed from
+  linearmodels by up to 3 standard errors in equations 1 to 4. The estimator is unchanged; the arithmetic now runs on
+  equilibrated data (regressors to unit root mean square, each equation by its 2SLS residual standard deviation) and
+  a third route (the textbook formula computed directly) was added. Tolerances set now: against the direct formula,
+  coefficients within 0.001 standard errors and standard errors within 1e-6 relative; against linearmodels,
+  0.001 standard errors and 1e-3 relative (linearmodels differs by about 1e-4 in the standard errors of equations
+  5 and 10 on the made-up data). out/main.txt reports the condition number for whoever runs the real data.
+- The lag test (d) runs on the whole firm-year panel: in the estimation sample the exact-year lags of Risk and
+  Intangible already drop every row after a gap, so a lag by row order cannot show there.
+- The made-up 10-K generator kept an AI term whole inside one paragraph (its first version split some terms across
+  two paragraphs, which the regex rightly does not count; the generator's truth was wrong, not the code).
+
+ADDED LINES (Tue Dec 29 07:58:42 PST 2026), after the second test run: the raw-unit direct formula missed its coefficient tolerance (largest gap
+0.0015 standard errors against 0.001), while our 3SLS and linearmodels agree to 0.0000016. The miss stays in
+test/RESULTS.txt. A second direct route, the same formula with each regressor column scaled to unit root mean square
+(no equation scaling, unlike ours), is added with the same tolerances, to tell rounding in the reference from an error
+in our code.

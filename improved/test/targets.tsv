@@ -1,0 +1,9 @@
+what	equation	variable	coef	se	n	place
+AI terms in Internet Appendix III					122	p.1181 (122 AI terms) and Internet Appendix III
+main: NI/Sales on AI focus x 1000	6_ni_sale	ai	9.800	0.737	15553	Table 8 column (6), printed p.1186
+side: NI/Emp	7_ni_emp	ai	5.948	0.233	15553	Table 8 column (7)
+side: ADV/Asset	1_adv_at	ai	-0.019	0.010	15553	Table 7 column (1), printed p.1185
+side: Ln(Emp)	2_ln_emp	ai	0.015	0.003	15553	Table 7 column (2)
+side: Sales/Asset	3_sale_at	ai	-0.282	0.223	15553	Table 7 column (3)
+side: Sales/Emp	4_sale_emp	ai	-1.569	0.210	15553	Table 7 column (4)
+side: NI/30% of SGA	5_ni_sga30	ai	10.337	1.501	15553	Table 7 column (5)

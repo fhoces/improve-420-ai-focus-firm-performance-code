@@ -1,0 +1,33 @@
+{
+ "forms": [
+  "10-K"
+ ],
+ "filed_from": "2005-01-01",
+ "filed_to": "2019-12-31",
+ "documents": "all_text",
+ "drop_doc_types": [
+  "GRAPHIC",
+  "ZIP",
+  "EXCEL",
+  "PDF",
+  "XML",
+  "JSON",
+  "EX-101"
+ ],
+ "term_overlap": "independent",
+ "term_case_insensitive": true,
+ "ai_scale": 1000,
+ "duplicate_filing": "last_filed",
+ "intangible_intan": "change",
+ "risk_window": 4,
+ "risk_min_obs": 4,
+ "xrd_missing_zero": true,
+ "xad_missing_zero": true,
+ "winsor": "none",
+ "hhi_level": "sic3",
+ "hhi_universe": "all_rows",
+ "n_lags": 8,
+ "system": "ten",
+ "sigma_dfk": false,
+ "sample_route": "list"
+}

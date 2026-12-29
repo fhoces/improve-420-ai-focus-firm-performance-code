@@ -1,0 +1,4 @@
+diagnostic (second check): our 3SLS against the same formula at 50 digits	329 coefficients; max gap coef 1.5e-07 s.e., max relative gap se 2.4e-08
+diagnostic (second check): the tests' direct formula (raw units) against the same formula at 50 digits	329 coefficients; max gap coef 1.5e-03 s.e., max relative gap se 1.8e-08
+diagnostic (second check): the tests' direct formula (columns scaled) against the same formula at 50 digits	329 coefficients; max gap coef 1.0e-03 s.e., max relative gap se 1.3e-08
+diagnostic (second check): linearmodels IV3SLS (rescaled inputs) against the same formula at 50 digits	329 coefficients; max gap coef 1.6e-06 s.e., max relative gap se 1.1e-04

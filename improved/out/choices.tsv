@@ -1,0 +1,29 @@
+switch	default	options	place in the paper
+forms	["10-K"]	""	p.1179: all 10-K filings, excluding amended documents
+filed_from	"2005-01-01"	""	p.1179: filed for the period 2005-2019
+filed_to	"2019-12-31"	""	p.1179
+documents	"all_text"	["all_text", "main_only"]	p.1180: cleaned the data to separate all the text (after Bodnaruk et al. 2015)
+drop_doc_types	["GRAPHIC", "ZIP", "EXCEL", "PDF", "XML", "JSON", "EX-101"]	""	our choice: binary or machine documents are not text
+term_overlap	"independent"	["independent", "longest"]	not stated; p.1181 and Appendices V-VII treat each term's frequency separately
+term_case_insensitive	true	""	not stated
+ai_scale	1000	""	footnote 7, p.1184: AI focus multiplied by 1000
+duplicate_filing	"last_filed"	["last_filed", "first_filed"]	not stated
+intangible_intan	"change"	["change", "level"]	Internet Appendix II (change in intangibles) against p.1181 (other intangibles)
+risk_window	4	""	Internet Appendix II: 4 year moving standard deviation of EPS
+risk_min_obs	4	""	not stated
+xrd_missing_zero	true	""	not stated; Peters and Taylor (2017) practice
+xad_missing_zero	true	""	not stated; Table 4 prints ADV/Asset P25 and median 0
+winsor	"none"	""	not stated; Table 4 moments show untrimmed ratios (only 'none' is built)
+hhi_level	"sic3"	["sic2", "sic3", "sic4", "ff12"]	Internet Appendix II: Herfindahl index, base not stated
+hhi_universe	"all_rows"	["all_rows"]	not stated: every firm of the firm-year file with positive sales (only this is built)
+n_lags	8	[8, 7]	p.1181 lists eight lagged variables; the identification example counts 7
+system	"ten"	["ten", "three_of_eight"]	p.1180: the following system of ten equations
+sigma_dfk	false	""	not stated; Stata reg3 default
+sample_route	"list"	["list", "all_complete"]	not stated (missing input: the authors' firm-year list)
+(fixed) text kept	inside <TEXT> of each kept document; uuencoded blocks and HTML tags removed; entities unescaped		p.1180, after Bodnaruk et al. (2015), not read
+(fixed) word	run of letters with inner apostrophes or hyphens		not stated
+(fixed) term match	whole words, exact term as printed, any whitespace inside a multi-word term; one occurrence counts once		not stated; the authors counted terms with the BUTTER software (footnote 3, p.1180), whose matching rules the paper does not give: ours stand in for it. Internet Appendix II calls AI focus the percentage of AI words, which could also count every word of a matched term
+(fixed) link	filer CIK and CONFORMED PERIOD OF REPORT to Compustat cik and datadate (same year and month); year = fyear		not stated
+(fixed) instruments	one common set: constant, eight controls, industry and year indicators, lags at fiscal year t-1		p.1181
+(fixed) industry and year effects	11 Fama-French 12 indicators; every fiscal year in the sample but the first		p.1181, Table 2
+(fixed) sample	list firm-years with every variable and instrument present; one sample for all equations		Tables 7 and 8 print one N

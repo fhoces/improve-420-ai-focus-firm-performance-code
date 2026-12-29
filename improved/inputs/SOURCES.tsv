@@ -1,0 +1,7 @@
+file	public address	date	sha256
+MOESM1_ESM.docx (the paper's Internet Appendix I to VII; the 122 AI terms of Appendix III are read from it at run time)	https://static-content.springer.com/esm/art%3A10.1007%2Fs11747-022-00876-5/MediaObjects/11747_2022_876_MOESM1_ESM.docx (answered 404 on 2026-12-29; copy saved by the census project on 2026-11-18 from the journal page)	2026-11-18	1f1bd10faddc0c422b0f158b6caeb2b58b6f296901d26fe63bc1f50fef9021f9
+Siccodes12.zip (Fama-French 12 industries by SIC; holds Siccodes12.txt, sha256 55b51d1dc6939a570cd866824e9d49a9b16c0ad6247286b676aca25af8c78409)	https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Siccodes12.zip	2026-12-29	d801141acf039f2e06e6d4d9ba2b3992e9747a1d82fabd53ef21da4a3af79fff
+paper (journal PDF, read only; not used by the code)	https://link.springer.com/content/pdf/10.1007/s11747-022-00876-5.pdf	2026-11-20	764a8201aa5767caa2cc0a20d799b2309d7ecafc98e75f95cdef3652ad93571a
+10-K submission files 2005 to 2019 (public)	https://www.sec.gov/cgi-bin/browse-edgar (EDGAR full-text submissions)	not fetched: EDGAR asks scripts for contact details the census project does not give	none
+Compustat Fundamentals Annual (licensed)	WRDS, by subscription	not obtained	none
+the authors' firm-year list (gvkey, fyear)	not published	missing input	none

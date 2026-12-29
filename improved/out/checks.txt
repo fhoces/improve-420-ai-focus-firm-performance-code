@@ -1,0 +1,7 @@
+check	ours	compared with	result
+AI terms read from Internet Appendix III, all distinct	122	122	passed
+no amended filing among kept filings	0	0	passed
+one AI value per gvkey and fyear	0	0	passed
+AI focus within 0 and 100 percent	0.0	3.252033	passed
+one common sample across equations	1101	1101	passed
+equations estimated per system	10	10	passed

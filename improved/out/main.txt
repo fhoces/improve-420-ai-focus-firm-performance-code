@@ -1,0 +1,4 @@
+# run on MADE-UP files (test/fake), means nothing for the study; tests with planted errors: test/RESULTS.txt
+Table 8 column (6), NI/Sales on AI focus x 1000, 3SLS system ten
+coef 0.000209  se 0.000002  n 1101  r2 0.933376
+condition number of the ten-equation residual correlation matrix: 1.16e+07 (above about 1e6, report the coefficients to no more digits than a second implementation agrees on)

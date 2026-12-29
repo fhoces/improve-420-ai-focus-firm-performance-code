@@ -1,0 +1,134 @@
+{
+ "_note": "Every choice the paper leaves open, with its place in the paper (Mishra, Ewing and Cooper 2022, JAMS 50:1176-1197). See log/frozen.txt for reasons.",
+ "forms": {
+  "value": [
+   "10-K"
+  ],
+  "place": "p.1179: all 10-K filings, excluding amended documents"
+ },
+ "filed_from": {
+  "value": "2005-01-01",
+  "place": "p.1179: filed for the period 2005-2019"
+ },
+ "filed_to": {
+  "value": "2019-12-31",
+  "place": "p.1179"
+ },
+ "documents": {
+  "value": "all_text",
+  "options": [
+   "all_text",
+   "main_only"
+  ],
+  "place": "p.1180: cleaned the data to separate all the text (after Bodnaruk et al. 2015)"
+ },
+ "drop_doc_types": {
+  "value": [
+   "GRAPHIC",
+   "ZIP",
+   "EXCEL",
+   "PDF",
+   "XML",
+   "JSON",
+   "EX-101"
+  ],
+  "place": "our choice: binary or machine documents are not text"
+ },
+ "term_overlap": {
+  "value": "independent",
+  "options": [
+   "independent",
+   "longest"
+  ],
+  "place": "not stated; p.1181 and Appendices V-VII treat each term's frequency separately"
+ },
+ "term_case_insensitive": {
+  "value": true,
+  "place": "not stated"
+ },
+ "ai_scale": {
+  "value": 1000,
+  "place": "footnote 7, p.1184: AI focus multiplied by 1000"
+ },
+ "duplicate_filing": {
+  "value": "last_filed",
+  "options": [
+   "last_filed",
+   "first_filed"
+  ],
+  "place": "not stated"
+ },
+ "intangible_intan": {
+  "value": "change",
+  "options": [
+   "change",
+   "level"
+  ],
+  "place": "Internet Appendix II (change in intangibles) against p.1181 (other intangibles)"
+ },
+ "risk_window": {
+  "value": 4,
+  "place": "Internet Appendix II: 4 year moving standard deviation of EPS"
+ },
+ "risk_min_obs": {
+  "value": 4,
+  "place": "not stated"
+ },
+ "xrd_missing_zero": {
+  "value": true,
+  "place": "not stated; Peters and Taylor (2017) practice"
+ },
+ "xad_missing_zero": {
+  "value": true,
+  "place": "not stated; Table 4 prints ADV/Asset P25 and median 0"
+ },
+ "winsor": {
+  "value": "none",
+  "place": "not stated; Table 4 moments show untrimmed ratios (only 'none' is built)"
+ },
+ "hhi_level": {
+  "value": "sic3",
+  "options": [
+   "sic2",
+   "sic3",
+   "sic4",
+   "ff12"
+  ],
+  "place": "Internet Appendix II: Herfindahl index, base not stated"
+ },
+ "hhi_universe": {
+  "value": "all_rows",
+  "options": [
+   "all_rows"
+  ],
+  "place": "not stated: every firm of the firm-year file with positive sales (only this is built)"
+ },
+ "n_lags": {
+  "value": 8,
+  "options": [
+   8,
+   7
+  ],
+  "place": "p.1181 lists eight lagged variables; the identification example counts 7"
+ },
+ "system": {
+  "value": "ten",
+  "options": [
+   "ten",
+   "three_of_eight"
+  ],
+  "place": "p.1180: the following system of ten equations"
+ },
+ "sigma_dfk": {
+  "value": false,
+  "place": "not stated; Stata reg3 default"
+ },
+ "sample_route": {
+  "value": "list",
+  "options": [
+   "list",
+   "all_complete"
+  ],
+  "place": "not stated (missing input: the authors' firm-year list)"
+ }
+}

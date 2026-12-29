@@ -1,0 +1,30 @@
+check	ours	compared with	result
+AI terms read from the supplement = count printed in the paper	122	122	passed
+AI count and words by filing = generator's n-gram count	2246 filings, 0 differ	truth	passed
+AI focus by firm-year = generator's (last 10-K filed)	2179 firm-years, 0 unmatched, max diff 2.22e-16	truth	passed
+no amended filing kept	0	0	passed
+14 firm-year variables = plain-loop recomputation	51618 values, 0 differ	recomputed	passed
+HHI by 3-digit SIC over the whole file = plain-loop recomputation	3687 firm-years, 0 differ	recomputed	passed
+lags = value of the same firm at fiscal year t-1	1101 rows, 0 lag values differ	lookup	passed
+our 3SLS = textbook formula computed directly in raw units (ten equations)	329 coefficients; max gap coef 1.5e-03 s.e., max relative gap se 1.2e-08	direct	FAILED
+our 3SLS = textbook formula computed directly, columns scaled (added after the line above)	329 coefficients; max gap coef 1.0e-03 s.e., max relative gap se 2.1e-08	direct	FAILED
+our 3SLS = linearmodels IV3SLS on rescaled inputs (ten equations, made-up sample)	329 coefficients; max gap coef 1.6e-06 s.e., max relative gap se 1.1e-04	linearmodels 7.1	passed
+diagnostic, not a pass or fail: linearmodels on raw-scale inputs, same sample	329 coefficients; max gap coef 2.1e-06 s.e., max relative gap se 2.7e-04		(see report)
+diagnostic: condition number of the residual correlation matrix (ten equations)	1.16e+07		
+diagnostic: our 3SLS, equation (6), AI (made-up data, means nothing for the study)	0.000209 (se 0.000002, n 1101)		
+recovery: 2SLS of equation (6) alone, planted coefficient within 4 s.e.	0.000203 (se 0.000002)	0.0002	passed
+recovery: simulated 3-equation system, every coefficient within 4 s.e.	max |t| 1.87	known values	passed
+our 3SLS = linearmodels IV3SLS (simulated system)	9 coefficients; max gap coef 9.0e-13 s.e., max relative gap se 1.3e-14	linearmodels 7.1	passed
+missing firm-year list stops the run	stopped	stop	passed
+match rule: 9.8004 against printed 9.800			passed
+match rule: 9.7949 against printed 9.800 (inside 4 percent, wrong digits) [planted error: the check must fail]			passed
+match rule: -9.800 against printed 9.800 (wrong direction) [planted error: the check must fail]			passed
+a. amended 10-K/A kept: AI by firm-year [planted error: the check must fail]	2180 firm-years, 1 unmatched, max diff 7.70e+00	truth	passed
+b. merge key fiscal year = filing year: AI by firm-year [planted error: the check must fail]	2363 firm-years, 461 unmatched, max diff 5.75e-01	truth	passed
+c. distinct terms counted, not occurrences: AI by filing [planted error: the check must fail]	2246 filings, 1007 differ	truth	passed
+lags on the whole panel (gaps give blanks)	3687 rows, 0 lag values differ	lookup	passed
+d. lag by row order (gaps ignored), whole panel [planted error: the check must fail]	3687 rows, 485 lag values differ	lookup	passed
+e. HHI over the sample list only [planted error: the check must fail]	3687 firm-years, 3615 differ	recomputed	passed
+f. identity weight (2SLS) in place of Sigma^-1, against the direct formula [planted error: the check must fail]	329 coefficients; max gap coef 1.6e+01 s.e., max relative gap se 7.6e+01	direct	passed
+f. identity weight (2SLS) in place of Sigma^-1 [planted error: the check must fail]	329 coefficients; max gap coef 1.6e+01 s.e., max relative gap se 7.6e+01	linearmodels 7.1	passed
+g. XBRL documents kept as text: AI by filing [planted error: the check must fail]	2246 filings, 2246 differ	truth	passed
