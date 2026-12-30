@@ -5,8 +5,8 @@
 | Study | Artificial intelligence focus and firm performance |
 | Authors | Sagarika Mishra, Michael T. Ewing and Holly B. Cooper, 2022 |
 | Version used | Journal of the Academy of Marketing Science 50, 1176-1197 (2022), https://doi.org/10.1007/s11747-022-00876-5, with its online supplement (Internet Appendix I to VII) |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code written from the paper, from the 10-K texts and a firm-year financial file to Table 8, column (6), tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code written from the paper, from the 10-K texts and a firm-year financial file to Table 8, column (6), tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 12.11 dollars at API list prices: 5.98 for the searches, the code and its checks and 6.13 for the second check and this repository |
